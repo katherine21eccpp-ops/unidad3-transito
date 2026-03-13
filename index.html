@@ -1,0 +1,534 @@
+<style>
+.u3-wrap{font-family:Arial,sans-serif;background:#F4F7FF;color:#0A0F1E;line-height:1.7;font-size:15px;max-width:980px;margin:0 auto;}
+.u3-hero{background:linear-gradient(135deg,#003F8A 0%,#001F5C 60%,#0D0A2E 100%);color:#fff;padding:40px 28px 32px;border-radius:12px;margin-bottom:8px;position:relative;}
+.u3-hero h1{font-size:26px;font-weight:900;margin:0 0 10px;color:#fff;}
+.u3-hero h1 span{color:#F5C400;}
+.u3-hero p{font-size:13px;color:rgba(255,255,255,.8);margin:0 0 18px;}
+.u3-badge{display:inline-block;background:rgba(245,196,0,.2);border:1px solid rgba(245,196,0,.4);color:#F5C400;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:30px;margin-bottom:14px;}
+.u3-meta{display:flex;flex-wrap:wrap;gap:16px;}
+.u3-meta span{font-size:12px;color:rgba(255,255,255,.8);}
+.u3-progress-wrap{background:#002A6B;padding:8px 28px 16px;border-radius:0 0 8px 8px;margin-bottom:24px;}
+.u3-progress-label{font-size:10px;color:rgba(255,255,255,.6);font-weight:700;letter-spacing:.08em;margin-bottom:5px;}
+.u3-progress-bar{background:rgba(255,255,255,.2);border-radius:6px;height:7px;overflow:hidden;}
+.u3-progress-fill{height:100%;background:#F5C400;border-radius:6px;transition:width 1s ease;}
+.u3-tabs{display:flex;flex-wrap:wrap;gap:4px;background:#fff;border:1px solid #D9E2F3;border-radius:10px;padding:8px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+.u3-tab{padding:9px 14px;font-size:12px;font-weight:700;color:#6B7A99;cursor:pointer;border-radius:7px;border:none;background:none;transition:all .2s;white-space:nowrap;}
+.u3-tab:hover{background:#F0F5FF;color:#003F8A;}
+.u3-tab.active{background:#003F8A;color:#fff;}
+.u3-section{display:none;}
+.u3-section.active{display:block;}
+.u3-sec-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;}
+.u3-sec-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.u3-sec-header h2{font-size:20px;font-weight:900;color:#003F8A;margin:0 0 4px;}
+.u3-sec-header p{font-size:12px;color:#6B7A99;margin:0;}
+.u3-card{background:#fff;border:1px solid #D9E2F3;border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 12px rgba(0,63,138,.08);}
+.u3-card-title{font-size:14px;font-weight:700;color:#003F8A;margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.u3-card p,.u3-card ul{font-size:13.5px;color:#2A3A5C;line-height:1.75;margin:0;}
+.u3-card ul{padding-left:18px;}
+.u3-card li{margin-bottom:5px;}
+.u3-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.u3-grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+.u3-alert{border-radius:10px;padding:16px 18px;margin-bottom:16px;display:flex;gap:12px;align-items:flex-start;font-size:13px;}
+.u3-alert-icon{font-size:20px;flex-shrink:0;margin-top:2px;}
+.u3-alert.blue{background:#EBF2FF;border:1px solid #B8D0F7;color:#1A3A6C;}
+.u3-alert.red{background:#FFEBEB;border:1px solid #F7B8B8;color:#7A1A1A;}
+.u3-alert.yellow{background:#FFFBEB;border:1px solid #F7E6B8;color:#6C4A1A;}
+.u3-alert.green{background:#EDFAF3;border:1px solid #B8F0D3;color:#1A5C3A;}
+.u3-alert strong{font-weight:700;display:block;margin-bottom:3px;}
+.u3-highlight{background:linear-gradient(135deg,#003F8A,#002A6B);color:#fff;border-radius:12px;padding:20px 24px;margin-bottom:20px;}
+.u3-highlight h3{font-size:15px;font-weight:700;color:#F5C400;margin:0 0 7px;}
+.u3-highlight p{font-size:13px;color:rgba(255,255,255,.85);margin:0;line-height:1.7;}
+.u3-table-wrap{overflow-x:auto;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,.07);margin-bottom:20px;}
+.u3-table-wrap table{width:100%;border-collapse:collapse;background:#fff;}
+.u3-table-wrap thead tr{background:#003F8A;}
+.u3-table-wrap thead th{padding:11px 14px;text-align:left;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;}
+.u3-table-wrap tbody tr{border-bottom:1px solid #D9E2F3;}
+.u3-table-wrap tbody tr:hover{background:#F0F5FF;}
+.u3-table-wrap tbody td{padding:11px 14px;font-size:13px;color:#2A3A5C;}
+.u3-pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;}
+.u3-pill.red{background:#FFEBEB;color:#A00;}
+.u3-pill.orange{background:#FFF3E6;color:#944A00;}
+.u3-pill.yellow{background:#FFFBEB;color:#7A5A00;}
+.u3-pill.blue{background:#EBF2FF;color:#1A3A8C;}
+.u3-pill.green{background:#EDFAF3;color:#1A5C3A;}
+.u3-acc-item{background:#fff;border:1px solid #D9E2F3;border-radius:10px;margin-bottom:8px;overflow:hidden;}
+.u3-acc-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;font-size:13.5px;font-weight:700;color:#003F8A;user-select:none;}
+.u3-acc-header:hover{background:#F5F8FF;}
+.u3-acc-arrow{font-size:16px;transition:transform .25s;flex-shrink:0;}
+.u3-acc-body{display:none;padding:0 18px 16px;font-size:13px;color:#2A3A5C;line-height:1.75;}
+.u3-acc-body ul{padding-left:18px;}
+.u3-acc-body li{margin-bottom:5px;}
+.u3-acc-item.open .u3-acc-arrow{transform:rotate(180deg);}
+.u3-acc-item.open .u3-acc-body{display:block;}
+.u3-speed-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px;}
+.u3-speed-card{background:#fff;border:1px solid #D9E2F3;border-radius:10px;padding:18px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.u3-speed-num{font-size:40px;font-weight:900;line-height:1;margin-bottom:2px;}
+.u3-speed-unit{font-size:11px;font-weight:700;color:#6B7A99;}
+.u3-speed-label{font-size:11px;margin-top:7px;color:#2A3A5C;}
+.u3-lic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px;}
+.u3-lic-card{background:#fff;border:1px solid #D9E2F3;border-radius:10px;padding:18px;position:relative;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.u3-lic-card.np::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:#003F8A;}
+.u3-lic-card.pro::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:#D40000;}
+.u3-lic-type{font-size:30px;font-weight:900;line-height:1;margin-bottom:3px;}
+.u3-lic-card.np .u3-lic-type{color:#003F8A;}
+.u3-lic-card.pro .u3-lic-type{color:#D40000;}
+.u3-lic-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6B7A99;margin-bottom:8px;}
+.u3-lic-desc{font-size:12px;color:#3A4A6B;line-height:1.55;margin-bottom:10px;}
+.u3-lic-cost{display:inline-block;background:#F4F7FF;border:1px solid #D9E2F3;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;color:#003F8A;}
+.u3-sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px;}
+.u3-sig-card{background:#fff;border:1px solid #D9E2F3;border-radius:10px;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+.u3-sig-shape{width:62px;height:62px;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#fff;border-radius:3px;}
+.u3-sig-card h4{font-size:12px;font-weight:700;color:#003F8A;margin:0 0 3px;}
+.u3-sig-card p{font-size:11px;color:#6B7A99;margin:0;line-height:1.45;}
+.u3-divider{height:1px;background:#D9E2F3;margin:22px 0;}
+.u3-quiz-q{margin-bottom:24px;}
+.u3-quiz-q > p{font-size:14px;font-weight:700;color:#0A0F1E;margin-bottom:10px;}
+.u3-opt{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #D9E2F3;border-radius:9px;padding:11px 14px;margin-bottom:7px;cursor:pointer;font-size:13.5px;color:#2A3A5C;transition:border-color .2s,background .2s;}
+.u3-opt:hover{border-color:#003F8A;background:#F0F5FF;}
+.u3-opt.ok{border-color:#1A8C5B!important;background:#EDFAF3!important;color:#1A5C3A!important;pointer-events:none;}
+.u3-opt.no{border-color:#D40000!important;background:#FFEBEB!important;color:#7A1A1A!important;pointer-events:none;}
+.u3-opt-letter{width:26px;height:26px;border-radius:50%;flex-shrink:0;background:#D9E2F3;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#6B7A99;}
+.u3-opt.ok .u3-opt-letter{background:#1A8C5B;color:#fff;}
+.u3-opt.no .u3-opt-letter{background:#D40000;color:#fff;}
+.u3-fb{margin-top:5px;font-size:12px;font-weight:700;display:none;}
+.u3-fb.show{display:block;}
+.u3-quiz-btn{background:#003F8A;color:#fff;border:none;border-radius:9px;padding:12px 26px;font-size:13.5px;font-weight:700;cursor:pointer;margin-top:6px;}
+.u3-quiz-btn:hover{background:#002A6B;}
+.u3-score{background:linear-gradient(135deg,#003F8A,#002A6B);color:#fff;border-radius:12px;padding:24px;text-align:center;display:none;margin-top:18px;}
+.u3-score-num{font-size:52px;font-weight:900;color:#F5C400;line-height:1;}
+.u3-score p{font-size:13px;color:rgba(255,255,255,.85);margin:8px 0 0;}
+.u3-footer-nav{display:flex;justify-content:space-between;align-items:center;margin-top:32px;padding-top:20px;border-top:1px solid #D9E2F3;}
+.u3-btn-nav{display:flex;align-items:center;gap:7px;background:#fff;border:2px solid #D9E2F3;border-radius:9px;padding:10px 18px;font-size:13px;font-weight:700;color:#003F8A;cursor:pointer;}
+.u3-btn-nav:hover{background:#003F8A;color:#fff;border-color:#003F8A;}
+.u3-btn-nav.pri{background:#003F8A;color:#fff;border-color:#003F8A;}
+.u3-btn-nav.pri:hover{background:#002A6B;border-color:#002A6B;}
+.u3-h3{font-size:14px;font-weight:700;color:#003F8A;margin:20px 0 12px;}
+.u3-blocked{pointer-events:none;}
+</style>
+
+<div class="u3-wrap">
+
+<!-- HERO -->
+<div class="u3-hero">
+  <div class="u3-badge">🇪🇨 Curso de Instructores · Ecuador</div>
+  <h1>Unidad 3: <span>Leyes y Reglamentos de Tránsito</span></h1>
+  <p>Marco normativo vigente del Estado ecuatoriano. Contenido actualizado conforme a la LOTTTSV, el COIP y las resoluciones ANT 2025.</p>
+  <div class="u3-meta">
+    <span>🎯 Nivel Avanzado</span>
+    <span>📋 6 Temas</span>
+    <span>⏱️ ~90 minutos</span>
+    <span>✅ Evaluación incluida</span>
+  </div>
+</div>
+<div class="u3-progress-wrap">
+  <div class="u3-progress-label">PROGRESO DE LA UNIDAD</div>
+  <div class="u3-progress-bar"><div class="u3-progress-fill" id="u3pf" style="width:14%"></div></div>
+</div>
+
+<!-- TABS -->
+<div class="u3-tabs">
+  <button class="u3-tab active" onclick="u3show(0)">📜 1. LOTTTSV</button>
+  <button class="u3-tab" onclick="u3show(1)">🚦 2. Señales</button>
+  <button class="u3-tab" onclick="u3show(2)">⚡ 3. Velocidades</button>
+  <button class="u3-tab" onclick="u3show(3)">⚖️ 4. Infracciones</button>
+  <button class="u3-tab" onclick="u3show(4)">🪪 5. Licencias</button>
+  <button class="u3-tab" onclick="u3show(5)">🛡️ 6. Seguridad Vial</button>
+  <button class="u3-tab" onclick="u3show(6)">📝 Evaluación</button>
+</div>
+
+<!-- ══════════ S1: LOTTTSV ══════════ -->
+<div class="u3-section active" id="u3s0">
+  <div class="u3-sec-header">
+    <div class="u3-sec-icon" style="background:#EBF2FF;">📜</div>
+    <div><h2>Ley Orgánica de Transporte Terrestre, Tránsito y Seguridad Vial</h2><p>Marco legal fundamental del sistema de tránsito ecuatoriano</p></div>
+  </div>
+  <div class="u3-highlight">
+    <h3>📌 Referencia Normativa</h3>
+    <p>La <strong>LOTTTSV</strong> fue publicada en el R.O. Suplemento N.º 398 del 7 de agosto de 2008, con reformas sucesivas hasta 2025. La reforma más reciente modifica los artículos 94 y 96 (R.O. N.º 11, 3 de julio de 2025).</p>
+  </div>
+  <div class="u3-grid2">
+    <div class="u3-card"><div class="u3-card-title">🏛️ Ente Regulador Principal</div><p>La <strong>Agencia Nacional de Regulación y Control del Transporte Terrestre, Tránsito y Seguridad Vial (ANT)</strong> es la entidad rectora nacional, conforme al Art. 29 de la LOTTTSV (reformado).</p></div>
+    <div class="u3-card"><div class="u3-card-title">🗺️ Competencias Territoriales</div><p>Los <strong>GAD</strong> metropolitanos y municipales pueden asumir competencias de tránsito. En Guayas, la entidad local es la <strong>Comisión de Tránsito del Ecuador (CTE)</strong>.</p></div>
+  </div>
+  <div class="u3-alert blue"><span class="u3-alert-icon">ℹ️</span><div><strong>Art. 3 LOTTTSV — Principios del Servicio Público de Transporte</strong>El Estado garantiza que el transporte se ajuste a: <em>seguridad, eficiencia, responsabilidad, universalidad, accesibilidad, continuidad y calidad</em>.</div></div>
+  <div class="u3-acc-item">
+    <div class="u3-acc-header" onclick="u3acc(this)"><span>⚖️ Principios y Objetivos de la Ley</span><span class="u3-acc-arrow">▼</span></div>
+    <div class="u3-acc-body"><ul>
+      <li><strong>Art. 4 – Educación Vial:</strong> Es obligación del Estado garantizar la educación y capacitación en tránsito.</li>
+      <li><strong>Art. 5 – Capacitación Continua:</strong> La ANT exigirá formación y tecnificación permanente a conductores profesionales y no profesionales.</li>
+      <li><strong>Art. 9 – Circulación por Vías:</strong> Peatones, ciclistas y conductores circulan sujetándose a esta Ley, su reglamento y resoluciones vigentes.</li>
+    </ul></div>
+  </div>
+  <div class="u3-acc-item">
+    <div class="u3-acc-header" onclick="u3acc(this)"><span>🚌 Tipos de Servicios de Transporte</span><span class="u3-acc-arrow">▼</span></div>
+    <div class="u3-acc-body"><ul>
+      <li><strong>Transporte Público (Art. 45):</strong> Bajo responsabilidad del Estado. Puede delegarse a operadoras mediante contrato o permiso.</li>
+      <li><strong>Transporte Comercial (Art. 46):</strong> A cargo de compañías o cooperativas, dentro de jurisdicciones definidas.</li>
+      <li><strong>Títulos Habilitantes (Art. 70):</strong> Los permisos de operación tienen vigencia de <strong>5 años renovables</strong>.</li>
+    </ul></div>
+  </div>
+  <div class="u3-acc-item">
+    <div class="u3-acc-header" onclick="u3acc(this)"><span>🎓 Reforma 2025 — Art. 94 y 96 (Licencias)</span><span class="u3-acc-arrow">▼</span></div>
+    <div class="u3-acc-body"><ul>
+      <li><strong>Art. 94 (R.O. 11, 3-jul-2025):</strong> Para <strong>obtener</strong> licencia por primera vez: pruebas teóricas, prácticas y psicosensométricas obligatorias.</li>
+      <li>Para <strong>renovación</strong>: obligatorias la teórica y psicosensométrica. Conductores profesionales deben además someterse a exámenes médicos y psicológicos.</li>
+      <li><strong>Art. 96:</strong> Los aspirantes deben matricularse en escuelas de conducción acreditadas por la SENESCYT y autorizadas por la ANT.</li>
+    </ul></div>
+  </div>
+  <div class="u3-footer-nav"><span></span><button class="u3-btn-nav pri" onclick="u3show(1)">Siguiente: Señales →</button></div>
+</div>
+
+<!-- ══════════ S2: SEÑALES ══════════ -->
+<div class="u3-section" id="u3s1">
+  <div class="u3-sec-header">
+    <div class="u3-sec-icon" style="background:#FFEBEB;">🚦</div>
+    <div><h2>Señales de Tránsito y Semaforización</h2><p>Sistema normalizado INEN — NTE INEN 004 vigente</p></div>
+  </div>
+  <div class="u3-alert blue"><span class="u3-alert-icon">📐</span><div><strong>Norma de Referencia</strong>Las señales de tránsito en Ecuador se rigen por la <strong>NTE INEN 004</strong> (Señalización Vial), alineada con estándares internacionales MUTCD.</div></div>
+  <p class="u3-h3">🔷 Categorías Principales de Señales</p>
+  <div class="u3-sig-grid">
+    <div class="u3-sig-card">
+      <div class="u3-sig-shape" style="background:#D40000;clip-path:polygon(30% 0%,70% 0%,100% 30%,100% 70%,70% 100%,30% 100%,0% 70%,0% 30%);">PARE</div>
+      <h4>Regulatorias</h4><p>Regulan el tránsito. Octagonales (PARE), circulares o rectangulares. Fondo blanco/rojo.</p>
+    </div>
+    <div class="u3-sig-card">
+      <div class="u3-sig-shape" style="background:#F5C400;clip-path:polygon(50% 0%,100% 100%,0% 100%);color:#333;">⚠</div>
+      <h4>Preventivas</h4><p>Advierten peligros. Forma romboidal o triangular. Fondo amarillo, símbolo negro.</p>
+    </div>
+    <div class="u3-sig-card">
+      <div class="u3-sig-shape" style="background:#003F8A;border-radius:5px;font-size:22px;">↑</div>
+      <h4>Informativas</h4><p>Rutas y servicios. Forma rectangular. Fondo azul o verde.</p>
+    </div>
+    <div class="u3-sig-card">
+      <div class="u3-sig-shape" style="background:#E06B00;border-radius:5px;font-size:10px;font-weight:900;">ZONA ESCOLAR</div>
+      <h4>Especiales</h4><p>Zonas escolares, hospitalarias, obras. Fondo naranja o fluorescente.</p>
+    </div>
+    <div class="u3-sig-card">
+      <div class="u3-sig-shape" style="background:#003F8A;border-radius:50%;font-size:22px;">🚴</div>
+      <h4>Ciclovías</h4><p>Para usuarios de bicicleta. Fondo azul, símbolo blanco.</p>
+    </div>
+    <div class="u3-sig-card">
+      <div class="u3-sig-shape" style="background:#E06B00;clip-path:polygon(50% 0%,100% 50%,50% 100%,0% 50%);font-size:20px;">⬦</div>
+      <h4>Obras Viales</h4><p>Señalización temporal en construcción. Fondo naranja reflectivo.</p>
+    </div>
+  </div>
+  <div class="u3-divider"></div>
+  <p class="u3-h3">🚦 Semaforización</p>
+  <div class="u3-grid3">
+    <div class="u3-card" style="border-top:4px solid #1A8C5B;"><div class="u3-card-title">🟢 Verde</div><p>Permite el paso. Flecha verde específica autoriza el giro solo en esa dirección.</p></div>
+    <div class="u3-card" style="border-top:4px solid #F5C400;"><div class="u3-card-title">🟡 Amarillo</div><p>Prevención: reducir velocidad y prepararse para detenerse. <em>No acelerar para pasar.</em></p></div>
+    <div class="u3-card" style="border-top:4px solid #D40000;"><div class="u3-card-title">🔴 Rojo</div><p>Detención obligatoria antes de la línea de parada. Rojo parpadeante = señal PARE.</p></div>
+  </div>
+  <div class="u3-alert yellow"><span class="u3-alert-icon">⚠️</span><div><strong>Semáforo Peatonal Inteligente</strong>Los sistemas modernos en Guayaquil y Quito incluyen cuenta regresiva, sonidos para personas con discapacidad visual y fases adicionales para ciclistas, conforme a estándares de accesibilidad universal.</div></div>
+  <div class="u3-acc-item">
+    <div class="u3-acc-header" onclick="u3acc(this)"><span>🅿️ Señales de Estacionamiento y Restricciones</span><span class="u3-acc-arrow">▼</span></div>
+    <div class="u3-acc-body"><ul>
+      <li><strong>Zona Azul:</strong> Estacionamiento tarifado con límite de tiempo según tarifa cancelada.</li>
+      <li><strong>E tachada en rojo:</strong> Prohibido estacionar en todo momento.</li>
+      <li><strong>Zona de carga y descarga:</strong> Exclusiva para transporte de mercancías en horarios definidos.</li>
+      <li><strong>Discapacidad:</strong> Uso exclusivo para vehículos con identificación correspondiente.</li>
+      <li><strong>Parada de bus:</strong> Área exclusiva para buses. Prohibido estacionarse bajo sanción de multa.</li>
+    </ul></div>
+  </div>
+  <div class="u3-footer-nav"><button class="u3-btn-nav" onclick="u3show(0)">← Anterior</button><button class="u3-btn-nav pri" onclick="u3show(2)">Siguiente: Velocidades →</button></div>
+</div>
+
+<!-- ══════════ S3: VELOCIDADES ══════════ -->
+<div class="u3-section" id="u3s2">
+  <div class="u3-sec-header">
+    <div class="u3-sec-icon" style="background:#FFFBEB;">⚡</div>
+    <div><h2>Límites de Velocidad</h2><p>Reglamento General LOTTTSV — Velocidades máximas permitidas en Ecuador</p></div>
+  </div>
+  <div class="u3-alert red"><span class="u3-alert-icon">🚨</span><div><strong>Importante para Instructores</strong>El exceso de velocidad es la primera causa de accidentes mortales en Ecuador. Las velocidades listadas son <em>límites máximos</em>, no velocidades recomendadas. La velocidad adecuada depende siempre del entorno.</div></div>
+  <p class="u3-h3">Velocidades Máximas según Tipo de Vía</p>
+  <div class="u3-speed-grid">
+    <div class="u3-speed-card"><div class="u3-speed-num" style="color:#D40000;">30</div><div class="u3-speed-unit">km/h</div><div class="u3-speed-label">🏫 Zonas escolares, hospitalarias y residenciales</div></div>
+    <div class="u3-speed-card"><div class="u3-speed-num" style="color:#D46000;">50</div><div class="u3-speed-unit">km/h</div><div class="u3-speed-label">🏙️ Vías urbanas (ciudad)</div></div>
+    <div class="u3-speed-card"><div class="u3-speed-num" style="color:#F5A500;">90</div><div class="u3-speed-unit">km/h</div><div class="u3-speed-label">🛣️ Carreteras secundarias</div></div>
+    <div class="u3-speed-card"><div class="u3-speed-num" style="color:#1A8C5B;">100</div><div class="u3-speed-unit">km/h</div><div class="u3-speed-label">🚗 Carreteras principales</div></div>
+    <div class="u3-speed-card"><div class="u3-speed-num" style="color:#003F8A;">120</div><div class="u3-speed-unit">km/h</div><div class="u3-speed-label">🛤️ Autopistas con separador</div></div>
+  </div>
+  <div class="u3-card"><div class="u3-card-title">🚛 Velocidades para Transporte Pesado y Público</div>
+    <div class="u3-table-wrap"><table>
+      <thead><tr><th>Tipo de Vehículo</th><th>Vía Urbana</th><th>Carretera</th><th>Autopista</th></tr></thead>
+      <tbody>
+        <tr><td>Bus urbano / Transporte público</td><td>40 km/h</td><td>70 km/h</td><td>90 km/h</td></tr>
+        <tr><td>Bus interprovincial</td><td>50 km/h</td><td>90 km/h</td><td>100 km/h</td></tr>
+        <tr><td>Camión pesado / Articulado</td><td>45 km/h</td><td>70 km/h</td><td>80 km/h</td></tr>
+        <tr><td>Motocicleta</td><td>50 km/h</td><td>90 km/h</td><td>100 km/h</td></tr>
+        <tr><td>Vehículo de emergencia (en servicio)</td><td colspan="3" style="text-align:center;">Sin límite, con señales activas y circulación segura</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="u3-alert green"><span class="u3-alert-icon">✅</span><div><strong>Velocidad Prudente</strong>El conductor debe ajustar la velocidad considerando condiciones climáticas, densidad del tráfico, estado de la vía y visibilidad. El Art. 143 del Reglamento establece que la velocidad debe garantizar siempre el control del vehículo.</div></div>
+  <div class="u3-footer-nav"><button class="u3-btn-nav" onclick="u3show(1)">← Anterior</button><button class="u3-btn-nav pri" onclick="u3show(3)">Siguiente: Infracciones →</button></div>
+</div>
+
+<!-- ══════════ S4: INFRACCIONES ══════════ -->
+<div class="u3-section" id="u3s3">
+  <div class="u3-sec-header">
+    <div class="u3-sec-icon" style="background:#FFEBEB;">⚖️</div>
+    <div><h2>Infracciones y Sanciones de Tránsito</h2><p>Conforme al COIP — SBU 2025: <strong>$470 USD</strong></p></div>
+  </div>
+  <div class="u3-highlight">
+    <h3>📊 Base de Cálculo 2025</h3>
+    <p>Las multas de tránsito se calculan como porcentaje del <strong>Salario Básico Unificado (SBU)</strong>. Para 2025: <strong>$470 USD</strong>. Pagando dentro de los primeros <strong>20 días</strong> de la notificación se obtiene hasta <strong>50% de descuento</strong>.</p>
+  </div>
+  <p class="u3-h3">Delitos de Tránsito (Pena Privativa de Libertad)</p>
+  <div class="u3-table-wrap"><table>
+    <thead><tr><th>Infracción</th><th>Sanción</th><th>Puntos</th></tr></thead>
+    <tbody>
+      <tr><td>Conducir sin licencia</td><td><span class="u3-pill red">3 días privación + $470</span></td><td>–10</td></tr>
+      <tr><td>Transporte ilegal sin título habilitante</td><td><span class="u3-pill red">2 SBU ($940) + 7 días retención</span></td><td>–10</td></tr>
+      <tr><td>Agredir de obra a agente de tránsito</td><td><span class="u3-pill red">3 días privación + $470</span></td><td>–10</td></tr>
+      <tr><td>Llantas en mal estado (particular)</td><td><span class="u3-pill orange">5–15 días privación</span></td><td>–5</td></tr>
+      <tr><td>Llantas en mal estado (transporte público)</td><td><span class="u3-pill red">30 días privación</span></td><td>–10</td></tr>
+      <tr><td>Accidente mortal bajo estado etílico</td><td><span class="u3-pill red">3–5 años (muerte culposa)</span></td><td>Cancelación</td></tr>
+    </tbody>
+  </table></div>
+  <p class="u3-h3">Contravenciones por Clase (COIP) — Multas 2025</p>
+  <div class="u3-table-wrap"><table>
+    <thead><tr><th>Clase</th><th>Multa</th><th>Valor USD</th><th>Puntos</th><th>Ejemplos</th></tr></thead>
+    <tbody>
+      <tr><td><span class="u3-pill red">2ª Clase</span></td><td>50% SBU</td><td>$235</td><td>–9</td><td>Conducir con licencia caducada</td></tr>
+      <tr><td><span class="u3-pill orange">3ª Clase</span></td><td>45% SBU</td><td>$211,50</td><td>–7.5</td><td>Parar en zonas peligrosas sin seguridad</td></tr>
+      <tr><td><span class="u3-pill yellow">5ª Clase</span></td><td>15% SBU</td><td>$70,50</td><td>–4</td><td>No usar cinturón, conducir en contravía</td></tr>
+      <tr><td><span class="u3-pill blue">7ª Clase</span></td><td>5% SBU</td><td>$23,50</td><td>–1.5</td><td>Uso excesivo de bocina, no guardar distancia</td></tr>
+    </tbody>
+  </table></div>
+  <p class="u3-h3">Multas Específicas Frecuentes — 2025</p>
+  <div class="u3-grid2">
+    <div class="u3-card"><div class="u3-card-title">📱 Uso del Celular al Conducir</div><p>Multa: <strong>10% SBU = $47 USD</strong>. Una de las infracciones más frecuentes en operativos de control y uno de los principales factores de accidentabilidad.</p></div>
+    <div class="u3-card"><div class="u3-card-title">🚫 Conducir sin Placa</div><p>Multa: <strong>1 SBU = $470 USD</strong>. Incluye placas en mal estado o no legibles.</p></div>
+    <div class="u3-card"><div class="u3-card-title">♿ Estacionar en Espacio de Discapacidad</div><p>Multa: <strong>$47 USD</strong> más remoción del vehículo.</p></div>
+    <div class="u3-card"><div class="u3-card-title">⚡ Exceso de Velocidad</div><p>Multa base: <strong>30% SBU = $141 USD</strong>, más reducción de puntos. En excesos graves puede aplicarse retención del vehículo.</p></div>
+  </div>
+  <div class="u3-alert yellow"><span class="u3-alert-icon">⚠️</span><div><strong>Sistema de Puntos</strong>Cada licencia inicia con <strong>30 puntos</strong>. Al perderlos todos se suspende la licencia. Para recuperarlos, el conductor debe aprobar el <em>Curso de Recuperación de Puntos</em> autorizado por la ANT.</div></div>
+  <div class="u3-footer-nav"><button class="u3-btn-nav" onclick="u3show(2)">← Anterior</button><button class="u3-btn-nav pri" onclick="u3show(4)">Siguiente: Licencias →</button></div>
+</div>
+
+<!-- ══════════ S5: LICENCIAS ══════════ -->
+<div class="u3-section" id="u3s4">
+  <div class="u3-sec-header">
+    <div class="u3-sec-icon" style="background:#EBF2FF;">🪪</div>
+    <div><h2>Licencias de Conducir y Categorías</h2><p>Sistema ANT — 11 tipos de licencias vigentes en Ecuador 2025</p></div>
+  </div>
+  <div class="u3-alert blue"><span class="u3-alert-icon">ℹ️</span><div><strong>Disposición Legal</strong>Ninguna persona podrá conducir sin los títulos habilitantes otorgados por las autoridades de tránsito. Ecuador tiene <strong>11 tipos</strong> de licencias: A, A1, B, C, C1, D, D1, E, E1, F y G.</div></div>
+  <p class="u3-h3">🔵 Licencias NO Profesionales (uso personal)</p>
+  <div class="u3-lic-grid">
+    <div class="u3-lic-card np"><div class="u3-lic-type">A</div><div class="u3-lic-label">No Profesional</div><div class="u3-lic-desc">Motocicletas, scooters, ciclomotores, tricar y cuadrones de cualquier cilindraje. Uso personal.</div><div class="u3-lic-cost">💰 $68 USD</div></div>
+    <div class="u3-lic-card np"><div class="u3-lic-type">B</div><div class="u3-lic-label">No Profesional · Más Solicitada</div><div class="u3-lic-desc">Automóviles y camionetas hasta 3,5 t y no más de 9 pasajeros (incl. conductor). Uso particular.</div><div class="u3-lic-cost">💰 $68 USD</div></div>
+    <div class="u3-lic-card np"><div class="u3-lic-type">F</div><div class="u3-lic-label">No Profesional · Discapacidad</div><div class="u3-lic-desc">Para personas con discapacidad que conducen vehículos adaptados a su condición física.</div><div class="u3-lic-cost">💰 $42 USD</div></div>
+  </div>
+  <p class="u3-h3">🔴 Licencias PROFESIONALES</p>
+  <div class="u3-lic-grid">
+    <div class="u3-lic-card pro"><div class="u3-lic-type">A1</div><div class="u3-lic-label">Profesional — Mototransporte</div><div class="u3-lic-desc">Ciclomotores, motocicletas y tricimotos de servicio comercial (mototaxis). Incluye tipo A.</div><div class="u3-lic-cost">💰 $110 USD</div></div>
+    <div class="u3-lic-card pro"><div class="u3-lic-type">C</div><div class="u3-lic-label">Profesional — Transporte Liviano</div><div class="u3-lic-desc">Taxis convencionales y ejecutivos, camionetas hasta 3.500 kg, vehículos hasta 25 asientos.</div><div class="u3-lic-cost">💰 $110 USD</div></div>
+    <div class="u3-lic-card pro"><div class="u3-lic-type">C1</div><div class="u3-lic-label">Profesional — Emergencia y Estado</div><div class="u3-lic-desc">Ambulancias, Policía Nacional, Fuerzas Armadas y Autoescuelas. Requiere capacitación específica.</div><div class="u3-lic-cost">💰 $110 USD</div></div>
+    <div class="u3-lic-card pro"><div class="u3-lic-type">D</div><div class="u3-lic-label">Profesional — Buses Pasajeros</div><div class="u3-lic-desc">Buses interprovinciales, intercantonales e intraprovinciales.</div><div class="u3-lic-cost">💰 $110 USD</div></div>
+    <div class="u3-lic-card pro"><div class="u3-lic-type">D1</div><div class="u3-lic-label">Profesional — Escolar y Turismo</div><div class="u3-lic-desc">Vehículos escolares, institucionales y de turismo hasta 45 pasajeros.</div><div class="u3-lic-cost">💰 $110 USD</div></div>
+    <div class="u3-lic-card pro"><div class="u3-lic-type">E</div><div class="u3-lic-label">Profesional — Carga Pesada</div><div class="u3-lic-desc">Camiones &gt;3,5 t, tráilers, volquetas, tanqueros y plataformas. Incluye tipo C.</div><div class="u3-lic-cost">💰 $110 USD</div></div>
+    <div class="u3-lic-card pro"><div class="u3-lic-type">G</div><div class="u3-lic-label">Profesional — Vehículos Especiales</div><div class="u3-lic-desc">Trenes, trolebuses, vehículos para sustancias peligrosas y otros especiales.</div><div class="u3-lic-cost">💰 $110 USD</div></div>
+  </div>
+  <div class="u3-alert red"><span class="u3-alert-icon">🚫</span><div><strong>Conducir con Licencia Vencida</strong>Multa: <strong>$225 USD + pérdida de 9 puntos</strong>. La licencia puede renovarse hasta <strong>90 días antes</strong> de su vencimiento.</div></div>
+  <div class="u3-footer-nav"><button class="u3-btn-nav" onclick="u3show(3)">← Anterior</button><button class="u3-btn-nav pri" onclick="u3show(5)">Siguiente: Seguridad Vial →</button></div>
+</div>
+
+<!-- ══════════ S6: SEGURIDAD VIAL ══════════ -->
+<div class="u3-section" id="u3s5">
+  <div class="u3-sec-header">
+    <div class="u3-sec-icon" style="background:#EDFAF3;">🛡️</div>
+    <div><h2>Seguridad Vial y Prevención de Accidentes</h2><p>Marco normativo complementario — Tema clave para instructores avanzados</p></div>
+  </div>
+  <div class="u3-highlight">
+    <h3>🌍 Contexto Nacional</h3>
+    <p>La seguridad vial es <strong>prioridad de Estado</strong> en Ecuador. Los instructores de conducción son actores clave en la reducción de la siniestralidad. La ANT y la Policía Nacional trabajan conjuntamente en operativos de control vial.</p>
+  </div>
+  <div class="u3-grid2">
+    <div class="u3-card"><div class="u3-card-title">🍺 Alcohol y Conducción</div><p>Límite legal: <strong>0,3 g/litro</strong> para conductores en general. Para transporte público y profesional: <strong>0,0 g/litro (tolerancia cero)</strong>. Se mide con alcotest y prueba de sangre en accidentes.</p></div>
+    <div class="u3-card"><div class="u3-card-title">🪖 Cinturón y Casco</div><p>El cinturón es <strong>obligatorio</strong> para conductor y todos los pasajeros. El casco homologado es obligatorio para motociclistas. No usarlos: multa de <strong>$70,50 (15% SBU)</strong> y –4 puntos.</p></div>
+    <div class="u3-card"><div class="u3-card-title">👶 Sillas Infantiles</div><p>Menores de 12 años o menores de 1,35 m deben viajar en silla homologada apropiada para su talla y peso. Infracción tipificada en el COIP.</p></div>
+    <div class="u3-card"><div class="u3-card-title">🌧️ Condiciones Adversas</div><p>En lluvia, niebla o mal estado de vía: reducir velocidad por debajo del límite, encender luces y mantener mayor distancia de seguimiento.</p></div>
+  </div>
+  <div class="u3-divider"></div>
+  <p class="u3-h3">📋 Documentos Obligatorios al Conducir</p>
+  <div class="u3-table-wrap"><table>
+    <thead><tr><th>Documento</th><th>Descripción</th><th>¿Digital válido?</th></tr></thead>
+    <tbody>
+      <tr><td>🪪 Licencia de conducir vigente</td><td>Debe corresponder al tipo de vehículo</td><td>✅ Sí</td></tr>
+      <tr><td>📋 Matrícula del vehículo</td><td>Vigente y emitida por el ente competente</td><td>✅ Sí</td></tr>
+      <tr><td>🔧 Revisión Técnica Vehicular (RTV)</td><td>Obligatoria para renovación de matrícula</td><td>✅ Sí</td></tr>
+      <tr><td>🛡️ SOAT</td><td>Seguro Obligatorio de Accidentes de Tránsito vigente</td><td>✅ Sí</td></tr>
+      <tr><td>🪪 Cédula de identidad</td><td>Para verificación de identidad del conductor</td><td>⚠️ Parcial</td></tr>
+    </tbody>
+  </table></div>
+  <div class="u3-acc-item">
+    <div class="u3-acc-header" onclick="u3acc(this)"><span>🚑 Protocolo ante un Accidente de Tránsito</span><span class="u3-acc-arrow">▼</span></div>
+    <div class="u3-acc-body"><ul>
+      <li><strong>1. Detener el vehículo:</strong> Obligatorio. Abandonar el lugar es delito tipificado en el COIP.</li>
+      <li><strong>2. Señalizar la zona:</strong> Colocar triángulos de seguridad o elementos reflectivos.</li>
+      <li><strong>3. Comunicar a las autoridades:</strong> Llamar al <strong>ECU-911</strong>.</li>
+      <li><strong>4. Asistir a los heridos:</strong> No mover personas lesionadas salvo riesgo mayor. Prestar primeros auxilios básicos.</li>
+      <li><strong>5. Preservar la escena:</strong> No mover los vehículos hasta que lleguen las autoridades.</li>
+      <li><strong>6. Intercambiar datos:</strong> Placa, licencia, SOAT y datos personales entre involucrados.</li>
+    </ul></div>
+  </div>
+  <div class="u3-alert green"><span class="u3-alert-icon">🎯</span><div><strong>Rol del Instructor como Agente de Seguridad Vial</strong>El instructor no solo enseña el manejo del vehículo, sino que transmite el respeto por las normas, la prudencia y la responsabilidad social en la vía.</div></div>
+  <div class="u3-footer-nav"><button class="u3-btn-nav" onclick="u3show(4)">← Anterior</button><button class="u3-btn-nav pri" onclick="u3show(6)">Ir a la Evaluación ✓</button></div>
+</div>
+
+<!-- ══════════ S7: EVALUACIÓN ══════════ -->
+<div class="u3-section" id="u3s6">
+  <div class="u3-sec-header">
+    <div class="u3-sec-icon" style="background:#FFFBEB;">📝</div>
+    <div><h2>Evaluación de la Unidad 3</h2><p>10 preguntas — Seleccione la respuesta correcta</p></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q1">
+    <p>1. ¿Cuál es el ente rector nacional en materia de transporte terrestre, tránsito y seguridad vial en Ecuador?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q1',false)"><span class="u3-opt-letter">A</span>Ministerio de Obras Públicas</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q1',true)"><span class="u3-opt-letter">B</span>Agencia Nacional de Tránsito (ANT)</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q1',false)"><span class="u3-opt-letter">C</span>Comisión de Tránsito del Ecuador (CTE)</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q1',false)"><span class="u3-opt-letter">D</span>Secretaría de Movilidad</div>
+    <div class="u3-fb" id="u3fb-u3q1"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q2">
+    <p>2. ¿Cuál es la velocidad máxima permitida en zonas escolares en Ecuador?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q2',false)"><span class="u3-opt-letter">A</span>50 km/h</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q2',false)"><span class="u3-opt-letter">B</span>40 km/h</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q2',true)"><span class="u3-opt-letter">C</span>30 km/h</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q2',false)"><span class="u3-opt-letter">D</span>25 km/h</div>
+    <div class="u3-fb" id="u3fb-u3q2"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q3">
+    <p>3. Para el año 2025, ¿cuál es el valor del Salario Básico Unificado (SBU) utilizado para calcular las multas de tránsito?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q3',false)"><span class="u3-opt-letter">A</span>$460 USD</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q3',false)"><span class="u3-opt-letter">B</span>$450 USD</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q3',true)"><span class="u3-opt-letter">C</span>$470 USD</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q3',false)"><span class="u3-opt-letter">D</span>$500 USD</div>
+    <div class="u3-fb" id="u3fb-u3q3"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q4">
+    <p>4. ¿Qué tipo de licencia habilita a un conductor para operar un bus interprovincial?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q4',false)"><span class="u3-opt-letter">A</span>Tipo C</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q4',true)"><span class="u3-opt-letter">B</span>Tipo D</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q4',false)"><span class="u3-opt-letter">C</span>Tipo E</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q4',false)"><span class="u3-opt-letter">D</span>Tipo B</div>
+    <div class="u3-fb" id="u3fb-u3q4"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q5">
+    <p>5. ¿Con cuántos puntos comienza cada licencia de conducir en Ecuador?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q5',false)"><span class="u3-opt-letter">A</span>20 puntos</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q5',false)"><span class="u3-opt-letter">B</span>25 puntos</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q5',true)"><span class="u3-opt-letter">C</span>30 puntos</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q5',false)"><span class="u3-opt-letter">D</span>50 puntos</div>
+    <div class="u3-fb" id="u3fb-u3q5"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q6">
+    <p>6. ¿Cuánto tiempo tiene un conductor para pagar su multa con el 50% de descuento?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q6',false)"><span class="u3-opt-letter">A</span>10 días</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q6',true)"><span class="u3-opt-letter">B</span>20 días</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q6',false)"><span class="u3-opt-letter">C</span>30 días</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q6',false)"><span class="u3-opt-letter">D</span>5 días</div>
+    <div class="u3-fb" id="u3fb-u3q6"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q7">
+    <p>7. ¿Cuál es el límite máximo de alcohol en sangre para conductores de transporte público?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q7',false)"><span class="u3-opt-letter">A</span>0,3 g/litro</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q7',false)"><span class="u3-opt-letter">B</span>0,1 g/litro</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q7',true)"><span class="u3-opt-letter">C</span>0,0 g/litro (tolerancia cero)</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q7',false)"><span class="u3-opt-letter">D</span>0,5 g/litro</div>
+    <div class="u3-fb" id="u3fb-u3q7"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q8">
+    <p>8. ¿Cuál es la vigencia de los títulos habilitantes de operadoras de transporte en Ecuador?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q8',false)"><span class="u3-opt-letter">A</span>3 años renovables</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q8',true)"><span class="u3-opt-letter">B</span>5 años renovables</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q8',false)"><span class="u3-opt-letter">C</span>10 años renovables</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q8',false)"><span class="u3-opt-letter">D</span>Indefinido</div>
+    <div class="u3-fb" id="u3fb-u3q8"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q9">
+    <p>9. ¿Qué norma técnica regula la señalización vial en Ecuador?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q9',false)"><span class="u3-opt-letter">A</span>NTE INEN 001</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q9',false)"><span class="u3-opt-letter">B</span>NTE INEN 002</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q9',true)"><span class="u3-opt-letter">C</span>NTE INEN 004</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q9',false)"><span class="u3-opt-letter">D</span>ISO 9001</div>
+    <div class="u3-fb" id="u3fb-u3q9"></div>
+  </div>
+
+  <div class="u3-quiz-q" id="u3q10">
+    <p>10. Conforme a la reforma del Art. 94 LOTTTSV (julio 2025), ¿qué pruebas son obligatorias para RENOVAR una licencia?</p>
+    <div class="u3-opt" onclick="u3ans(this,'u3q10',false)"><span class="u3-opt-letter">A</span>Solo la prueba práctica</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q10',false)"><span class="u3-opt-letter">B</span>Teórica, práctica y psicosensométrica</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q10',true)"><span class="u3-opt-letter">C</span>Teórica y psicosensométrica (+ médica y psicológica para profesionales)</div>
+    <div class="u3-opt" onclick="u3ans(this,'u3q10',false)"><span class="u3-opt-letter">D</span>Solo el examen médico</div>
+    <div class="u3-fb" id="u3fb-u3q10"></div>
+  </div>
+
+  <button class="u3-quiz-btn" onclick="u3submit()">📊 Ver Resultados</button>
+
+  <div class="u3-score" id="u3score">
+    <div class="u3-score-num" id="u3scorenum">—</div>
+    <p id="u3scoremsg"></p>
+    <p style="margin-top:14px;font-size:11px;opacity:.7;">Puntaje mínimo de aprobación: 7/10</p>
+  </div>
+
+  <div class="u3-footer-nav">
+    <button class="u3-btn-nav" onclick="u3show(5)">← Anterior</button>
+    <button class="u3-btn-nav pri" onclick="u3show(0)">🔄 Reiniciar Unidad</button>
+  </div>
+</div>
+
+</div><!-- /u3-wrap -->
+
+<script>
+var u3cur=0,u3ans_map={};
+function u3show(i){
+  var secs=document.querySelectorAll('.u3-section');
+  var tabs=document.querySelectorAll('.u3-tab');
+  for(var j=0;j<secs.length;j++){secs[j].classList.remove('active');tabs[j].classList.remove('active');}
+  secs[i].classList.add('active');tabs[i].classList.add('active');
+  u3cur=i;
+  var pct=Math.round(((i+1)/7)*100);
+  document.getElementById('u3pf').style.width=pct+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function u3acc(h){
+  var item=h.parentElement;
+  item.classList.toggle('open');
+}
+function u3ans(el,qid,correct){
+  if(u3ans_map[qid]!==undefined)return;
+  u3ans_map[qid]=correct;
+  var opts=el.parentElement.querySelectorAll('.u3-opt');
+  for(var i=0;i<opts.length;i++){opts[i].style.pointerEvents='none';}
+  if(correct){el.classList.add('ok');}else{el.classList.add('no');}
+  var fb=document.getElementById('u3fb-'+qid);
+  fb.classList.add('show');
+  if(correct){fb.style.color='#1A5C3A';fb.textContent='✅ ¡Correcto!';}
+  else{fb.style.color='#8C1A1A';fb.textContent='❌ Incorrecto. Revisa el contenido de esta sección.';}
+}
+function u3submit(){
+  var score=0;
+  var vals=Object.values(u3ans_map);
+  for(var i=0;i<vals.length;i++){if(vals[i])score++;}
+  var el=document.getElementById('u3score');
+  el.style.display='block';
+  document.getElementById('u3scorenum').textContent=score+'/10';
+  var msg='';
+  if(score>=9)msg='🏆 Excelente dominio de la normativa vial ecuatoriana.';
+  else if(score>=7)msg='✅ Aprobado. Buen conocimiento de las leyes de tránsito.';
+  else if(score>=5)msg='⚠️ En proceso. Se recomienda repasar las secciones con mayor dificultad.';
+  else msg='❌ No aprobado. Por favor revisa el contenido de la Unidad 3 e inténtalo de nuevo.';
+  document.getElementById('u3scoremsg').textContent=msg;
+}
+</script>
